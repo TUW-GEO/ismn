@@ -530,7 +530,7 @@ class MetaData:
                     merged_meta.add(v.name, v.val, v.depth)
 
         if inplace:
-            self.metadata = merged_meta
+            self.metadata = merged_meta.metadata
         else:
             return merged_meta
 

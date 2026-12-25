@@ -64,6 +64,20 @@ class Test_MetaData(unittest.TestCase):
             == self.dat[["first"]]
         )
 
+    def test_merge_inplace(self):
+        ret = self.dat.merge(self.other, inplace=True)
+        assert ret is None
+        assert len(self.dat) == 6
+        # the variables are still kept in a list, so they can be changed
+        assert isinstance(self.dat.metadata, list)
+        self.dat.add("added", 5)
+        assert len(self.dat) == 7
+        assert self.dat["added"].val == 5
+        self.dat.replace("added", 6)
+        assert self.dat["added"].val == 6
+        # the other metadata is not changed
+        assert len(self.other) == 2
+
     def test_best_meta(self):
         self.dat.merge(self.other, inplace=True)
 

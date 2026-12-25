@@ -4,6 +4,7 @@ Changelog
 
 Unreleased changes in master branch
 ===================================
+- Fix ``MetaData.merge(inplace=True)`` replacing the list of variables by a ``MetaData`` object, after which ``add`` and ``replace`` failed
 
 Version 1.5.5
 =============
